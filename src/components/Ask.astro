@@ -12,7 +12,6 @@ const items = [
 ];
 ---
 <section class="ask" data-ask>
-	<p class="hint">{tr('home.askHint')}</p>
 	<div class="questions">
 		{items.map((it, i) => (
 			<button type="button" data-i={i} aria-pressed={i === 0 ? 'true' : 'false'}>{it.q}</button>
@@ -39,8 +38,7 @@ const items = [
 	});
 </script>
 <style>
-	.ask { margin: 2.25rem 0 0; }
-	.hint { margin: 0 0 .75rem; font-size: .92rem; color: var(--muted); }
+	.ask { margin: 1.6rem 0 0; }
 	.questions { display: flex; flex-wrap: wrap; gap: .5rem; }
 	button {
 		font: inherit; font-size: .95rem; line-height: 1.4; color: var(--fg); cursor: pointer;

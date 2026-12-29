@@ -8,31 +8,24 @@ const tr = t(lang);
 ---
 {posts.length === 0 && <p class="muted">{tr('home.empty')}</p>}
 <ul>
-	{posts.map((p, i) => (
-		<li class:list={{ latest: i === 0 }}>
-			<p class="meta">
-				{i === 0 && <span class="badge">{tr('home.latest')}</span>}
-				<time datetime={p.data.pubDate.toISOString()}>{formatDate(p.data.pubDate, lang)}</time>
-			</p>
+	{posts.map((p) => (
+		<li>
+			<time datetime={p.data.pubDate.toISOString()}>{formatDate(p.data.pubDate, lang)}</time>
 			<h3><a href={localePath(lang, `/posts/${postSlug(p)}/`)}><Phrases text={p.data.title} />{p.data.draft && ' (draft)'}</a></h3>
-			<p class="desc">{p.data.description}</p>
+			<p>{p.data.description}</p>
 		</li>
 	))}
 </ul>
 <style>
-	ul { list-style: none; padding: 0; margin: 0; }
-	/* 整行可点：链接的 ::after 铺满 li */
-	li { position: relative; padding: 1.5rem 0; border-top: 1px solid var(--border); }
-	li.latest { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 1.6rem 1.75rem; margin-bottom: 1rem; transition: border-color .2s; }
-	li.latest:hover { border-color: var(--accent); }
-	li.latest + li { border-top: 0; }
-	h3 { margin: .2rem 0 .35rem; font-size: 1.15rem; line-height: 1.45; }
-	.latest h3 { font-size: 1.45rem; line-height: 1.35; }
-	h3 a { text-decoration: none; }
-	h3 a::after { content: ''; position: absolute; inset: 0; }
-	li:hover h3 a { color: var(--accent); }
-	.meta { display: flex; align-items: center; gap: .6rem; margin: 0; font-size: .87rem; color: var(--muted); font-variant-numeric: tabular-nums; }
-	.badge { background: var(--accent-soft); color: var(--accent); font-weight: 600; font-size: .8rem; border-radius: 999px; padding: .05rem .65rem; }
-	.desc { margin: 0; color: var(--muted); font-size: .97rem; line-height: 1.7; }
-	@media (max-width: 520px) { li.latest { padding: 1.3rem 1.25rem; } .latest h3 { font-size: 1.25rem; } }
+	ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 1rem; }
+	/* 整个框可点：链接的 ::after 铺满 li */
+	li { position: relative; background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 1.35rem 1.5rem; transition: border-color .2s; }
+	li:hover { border-color: var(--accent); }
+	li:hover a { color: var(--accent); }
+	h3 { margin: .15rem 0 .35rem; font-size: 1.2rem; line-height: 1.45; }
+	a { text-decoration: none; }
+	a::after { content: ''; position: absolute; inset: 0; border-radius: 14px; }
+	time { font-size: .87rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+	p { margin: 0; color: var(--muted); font-size: .97rem; line-height: 1.7; }
+	@media (max-width: 520px) { li { padding: 1.15rem 1.2rem; } h3 { font-size: 1.12rem; } }
 </style>
