@@ -1,8 +1,8 @@
 ---
 import Base from '../layouts/Base.astro';
-import Ask from '../components/Ask.astro';
 import PostList from '../components/PostList.astro';
 import Phrases from '../components/Phrases.astro';
+import { SITE } from '../consts';
 import { t, type Lang } from '../i18n/ui';
 import { getPosts } from '../utils/posts';
 interface Props { lang: Lang }
@@ -14,7 +14,7 @@ const posts = await getPosts(lang);
 	<section class="hero">
 		<h1><Phrases text={tr('home.hello')} /></h1>
 		<p class="lead">{tr('home.lead')}</p>
-		<Ask {lang} />
+		<p class="find"><a href={SITE.linkedin} target="_blank" rel="noopener">{tr('home.linkedin')} →</a></p>
 	</section>
 	<h2>{tr('home.recent')}</h2>
 	<PostList {posts} {lang} />
@@ -22,5 +22,8 @@ const posts = await getPosts(lang);
 <style>
 	h1 { font-size: clamp(1.6rem, 1.4rem + 1vw, 2rem); margin-bottom: .6rem; }
 	.lead { font-size: 1.05rem; color: var(--muted); max-width: 34em; margin: 0; text-wrap: pretty; }
+	.find { margin: 1rem 0 0; }
+	.find a { font-weight: 600; text-decoration: none; }
+	.find a:hover { text-decoration: underline; }
 	h2 { margin: 3.5rem 0 1.25rem; }
 </style>

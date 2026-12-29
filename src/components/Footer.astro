@@ -1,8 +1,5 @@
 ---
 import { SITE } from '../consts';
-import { localePath, type Lang } from '../i18n/ui';
-interface Props { lang: Lang }
-const { lang } = Astro.props;
 ---
 <footer>
 	<div class="container bar">
@@ -11,7 +8,6 @@ const { lang } = Astro.props;
 			<a href={SITE.linkedin} target="_blank" rel="noopener">LinkedIn</a>
 			<a href={SITE.github} target="_blank" rel="noopener">GitHub</a>
 			{SITE.email && <a href={`mailto:${SITE.email}`}>Email</a>}
-			<a href={localePath(lang, '/rss.xml')}>RSS</a>
 		</span>
 	</div>
 </footer>
