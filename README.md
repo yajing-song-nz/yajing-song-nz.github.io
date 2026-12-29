@@ -1,4 +1,4 @@
-# Everlincoln.github.io
+# yajing-song-nz.github.io
 
 个人博客，基于 [Astro](https://astro.build)，中英双语，部署在 GitHub Pages。
 
