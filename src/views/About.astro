@@ -5,13 +5,33 @@ import { SITE } from '../consts';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const tr = t(lang);
+const zh = lang === 'zh';
 ---
-<Base {lang} title={tr('about.title')} alternate={lang === 'zh' ? '/en/about/' : '/about/'}>
+<Base {lang} title={tr('about.title')} alternate={zh ? '/en/about/' : '/about/'}>
 	<h1>{tr('about.title')}</h1>
-	{lang === 'zh' ? (
-		<p>这里写一点关于你自己的介绍。（编辑 <code>src/views/About.astro</code>）</p>
-	) : (
-		<p>A few words about yourself. (Edit <code>src/views/About.astro</code>)</p>
-	)}
-	<p><a href={SITE.github} target="_blank" rel="noopener">GitHub</a></p>
+	<div class="prose">
+		{zh ? (
+			<>
+				<p>我是 Yajing Song，在新西兰做软件和 AI。</p>
+				<p>我现在做的 AI 助手，要在支付系统里帮人办事。这份工作教会我一件事：AI 说“全部通过”的时候，才是我该开始检查的时候。</p>
+				<p>我写这个博客，是想把做东西时踩过的坑和想明白的事记下来。如果有一篇让你少走一点弯路，那就值了。</p>
+			</>
+		) : (
+			<>
+				<p>I'm Yajing Song. I build software and AI in New Zealand.</p>
+				<p>The AI assistants I work on help people get things done inside payment systems. The job has taught me one thing: when the AI says "all passed", that's my cue to start checking.</p>
+				<p>I keep this blog to write down the mistakes I've made while building things and what I worked out along the way. If one post saves you a detour, it was worth writing.</p>
+			</>
+		)}
+	</div>
+	<p class="links">
+		<a class="primary" href={SITE.linkedin} target="_blank" rel="noopener">{zh ? '在 LinkedIn 上找我' : 'Find me on LinkedIn'}</a>
+		<a href={SITE.github} target="_blank" rel="noopener">GitHub</a>
+	</p>
 </Base>
+<style>
+	.prose { font-size: 1.08rem; }
+	.links { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.4rem; margin: 2rem 0 0; }
+	.primary { background: var(--accent); color: var(--on-accent); text-decoration: none; font-weight: 600; border-radius: 999px; padding: .55rem 1.3rem; }
+	.primary:hover { color: var(--on-accent); filter: brightness(1.1); }
+</style>

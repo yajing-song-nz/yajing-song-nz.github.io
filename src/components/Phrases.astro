@@ -1,0 +1,7 @@
+---
+// 中文标题优先在「，」「：」后换行，避免把词拆开；英文不受影响
+interface Props { text: string }
+const parts = Astro.props.text.split(/(?<=[，：])/);
+---
+{parts.map((part) => <span>{part}</span>)}
+<style>span { display: inline-block; }</style>

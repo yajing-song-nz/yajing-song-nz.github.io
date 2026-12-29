@@ -1,6 +1,8 @@
 ---
 import Base from '../layouts/Base.astro';
+import Ask from '../components/Ask.astro';
 import PostList from '../components/PostList.astro';
+import Phrases from '../components/Phrases.astro';
 import { t, type Lang } from '../i18n/ui';
 import { getPosts } from '../utils/posts';
 interface Props { lang: Lang }
@@ -9,7 +11,16 @@ const tr = t(lang);
 const posts = await getPosts(lang);
 ---
 <Base {lang} alternate={lang === 'zh' ? '/en/' : '/'}>
-	<p class="intro">{tr('home.intro')}</p>
+	<section class="hero">
+		<h1><Phrases text={tr('home.hello')} /></h1>
+		<p class="lead">{tr('home.lead')}</p>
+		<Ask {lang} />
+	</section>
+	<h2>{tr('home.recent')}</h2>
 	<PostList {posts} {lang} />
 </Base>
-<style>.intro { font-size: 1.05rem; margin: 0 0 1rem; }</style>
+<style>
+	h1 { font-size: clamp(2.4rem, 1.6rem + 4vw, 3.6rem); line-height: 1.15; }
+	.lead { font-size: 1.15rem; color: var(--muted); max-width: 34em; margin: 0; text-wrap: pretty; }
+	h2 { margin: 3.5rem 0 1.25rem; }
+</style>

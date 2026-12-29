@@ -1,35 +1,38 @@
 ---
+import Phrases from './Phrases.astro';
 import { t, localePath, formatDate, type Lang } from '../i18n/ui';
 import { postSlug, type Post } from '../utils/posts';
 interface Props { posts: Post[]; lang: Lang }
 const { posts, lang } = Astro.props;
 const tr = t(lang);
-// 按年份分组（UTC+8）
-const groups = new Map<string, Post[]>();
-for (const p of posts) {
-	const y = p.data.pubDate.toLocaleString('en-US', { year: 'numeric', timeZone: 'Asia/Shanghai' });
-	groups.set(y, [...(groups.get(y) ?? []), p]);
-}
 ---
 {posts.length === 0 && <p class="muted">{tr('home.empty')}</p>}
-{[...groups].map(([year, list]) => (
-	<section>
-		<h2 class="year">{year}</h2>
-		<ul>
-			{list.map((p) => (
-				<li>
-					<a href={localePath(lang, `/posts/${postSlug(p)}/`)}>{p.data.title}{p.data.draft && ' (draft)'}</a>
-					<time class="muted" datetime={p.data.pubDate.toISOString()}>{formatDate(p.data.pubDate, lang)}</time>
-				</li>
-			))}
-		</ul>
-	</section>
-))}
+<ul>
+	{posts.map((p, i) => (
+		<li class:list={{ latest: i === 0 }}>
+			<p class="meta">
+				{i === 0 && <span class="badge">{tr('home.latest')}</span>}
+				<time datetime={p.data.pubDate.toISOString()}>{formatDate(p.data.pubDate, lang)}</time>
+			</p>
+			<h3><a href={localePath(lang, `/posts/${postSlug(p)}/`)}><Phrases text={p.data.title} />{p.data.draft && ' (draft)'}</a></h3>
+			<p class="desc">{p.data.description}</p>
+		</li>
+	))}
+</ul>
 <style>
-	.year { font-size: .95rem; color: var(--muted); font-weight: 500; margin: 2rem 0 .5rem; }
 	ul { list-style: none; padding: 0; margin: 0; }
-	li { display: flex; justify-content: space-between; gap: 1rem; padding: .45rem 0; }
-	li a { text-decoration: none; }
-	time { font-size: .85rem; white-space: nowrap; font-variant-numeric: tabular-nums; }
-	@media (max-width: 520px) { li { flex-direction: column; gap: 0; } }
+	/* 整行可点：链接的 ::after 铺满 li */
+	li { position: relative; padding: 1.5rem 0; border-top: 1px solid var(--border); }
+	li.latest { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 1.6rem 1.75rem; margin-bottom: 1rem; transition: border-color .2s; }
+	li.latest:hover { border-color: var(--accent); }
+	li.latest + li { border-top: 0; }
+	h3 { margin: .2rem 0 .35rem; font-size: 1.15rem; line-height: 1.45; }
+	.latest h3 { font-size: 1.45rem; line-height: 1.35; }
+	h3 a { text-decoration: none; }
+	h3 a::after { content: ''; position: absolute; inset: 0; }
+	li:hover h3 a { color: var(--accent); }
+	.meta { display: flex; align-items: center; gap: .6rem; margin: 0; font-size: .87rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+	.badge { background: var(--accent-soft); color: var(--accent); font-weight: 600; font-size: .8rem; border-radius: 999px; padding: .05rem .65rem; }
+	.desc { margin: 0; color: var(--muted); font-size: .97rem; line-height: 1.7; }
+	@media (max-width: 520px) { li.latest { padding: 1.3rem 1.25rem; } .latest h3 { font-size: 1.25rem; } }
 </style>
